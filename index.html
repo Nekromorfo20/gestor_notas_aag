@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor de notas</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body class="app">
+    <aside class="sidebar" aria-label="Navegación de filtros">
+      <header class="sidebar__header">
+        <h1 class="sidebar__title">Gestor de notas</h1>
+        <p class="sidebar__subtitle">Editor local</p>
+      </header>
+      <nav class="sidebar__nav" aria-label="Filtros por etiqueta">
+        <button
+          type="button"
+          class="sidebar__link sidebar__link--active"
+          id="filter-all"
+          data-filter="all"
+        >
+          Todas las notas
+        </button>
+        <p class="sidebar__tags-label" id="sidebar-tags-label" hidden>
+          Etiquetas
+        </p>
+        <ul class="sidebar__tags" id="sidebar-tags"></ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="main__header">
+        <div class="main__heading">
+          <h2 class="main__title">Panel principal</h2>
+          <p class="main__count" id="notes-count">0 notas</p>
+        </div>
+        <div class="toolbar">
+          <form class="search" id="search-form" role="search">
+            <label class="search__label visually-hidden" for="search-input"
+              >Buscar en notas</label
+            >
+            <input
+              class="search__input"
+              type="search"
+              id="search-input"
+              name="q"
+              placeholder="Buscar en notas…"
+              autocomplete="off"
+            />
+          </form>
+          <button type="button" class="btn btn--primary" id="btn-new-note">
+            + Nueva nota
+          </button>
+        </div>
+      </header>
+
+      <section
+        class="notes-grid"
+        id="notes-grid"
+        aria-live="polite"
+        aria-label="Listado de notas"
+      ></section>
+
+      <p class="empty-state" id="empty-state" hidden></p>
+    </main>
+
+    <div class="modal" id="note-modal" hidden aria-hidden="true">
+      <div class="modal__overlay" data-close-modal></div>
+      <div
+        class="modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="note-modal-title"
+      >
+        <header class="modal__header">
+          <h2 class="modal__title" id="note-modal-title">Nueva nota</h2>
+          <button
+            type="button"
+            class="modal__close"
+            data-close-modal
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
+        </header>
+        <form class="form" id="note-form">
+          <p class="form__error" id="note-form-error" hidden></p>
+          <div class="form__field">
+            <label class="form__label" for="note-title">Título</label>
+            <input
+              class="form__input"
+              type="text"
+              id="note-title"
+              name="title"
+              required
+              maxlength="200"
+            />
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="note-content">Contenido</label>
+            <textarea
+              class="form__textarea"
+              id="note-content"
+              name="content"
+              rows="6"
+            ></textarea>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="note-tags"
+              >Etiquetas (separadas por comas)</label
+            >
+            <input
+              class="form__input"
+              type="text"
+              id="note-tags"
+              name="tags"
+              placeholder="urgente, trabajo, personal"
+            />
+          </div>
+          <footer class="form__actions">
+            <button type="button" class="btn btn--ghost" data-close-modal>
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn--primary">Guardar</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="delete-modal" hidden aria-hidden="true">
+      <div class="modal__overlay" data-close-delete-modal></div>
+      <div
+        class="modal__dialog modal__dialog--small"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="delete-modal-title"
+      >
+        <header class="modal__header">
+          <h2 class="modal__title" id="delete-modal-title">Eliminar nota</h2>
+          <button
+            type="button"
+            class="modal__close"
+            data-close-delete-modal
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
+        </header>
+        <p class="modal__text" id="delete-modal-text">
+          ¿Seguro que quieres eliminar esta nota? Esta acción no se puede
+          deshacer.
+        </p>
+        <footer class="form__actions">
+          <button type="button" class="btn btn--ghost" data-close-delete-modal>
+            Cancelar
+          </button>
+          <button type="button" class="btn btn--danger" id="btn-confirm-delete">
+            Eliminar
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/state.js"></script>
+    <script src="assets/js/dom.js"></script>
+    <script src="assets/js/notes.js"></script>
+    <script src="assets/js/render.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
